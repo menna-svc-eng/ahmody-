@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎉 Happy Birthday AHMODY!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #feada6 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            text-align: center;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            max-width: 90%;
+            width: 500px;
+        }
+
+        h1 {
+            color: #e91e63;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .name {
+            color: #9c27b0;
+            font-size: 2.5em;
+            font-weight: bold;
+        }
+
+        .cake {
+            font-size: 100px;
+            margin: 20px 0;
+            animation: bounce 1s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .message {
+            color: #555;
+            font-size: 1.2em;
+            line-height: 1.8;
+            margin: 20px 0;
+        }
+
+        button {
+            background: linear-gradient(135deg, #e91e63, #9c27b0);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: transform 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+        }
+
+        .balloon {
+            position: fixed;
+            font-size: 50px;
+            animation: float 4s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        /* Second page - Love message */
+        .love-page {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .love-page.active {
+            display: block;
+        }
+
+        .heart {
+            font-size: 80px;
+            animation: heartbeat 1s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .love-text {
+            color: #e91e63;
+            font-size: 1.5em;
+            line-height: 2;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .love-text strong {
+            color: #9c27b0;
+            font-size: 1.3em;
+        }
+
+        .back-btn {
+            background: linear-gradient(135deg, #4ecdc4, #44a08d);
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="balloon" style="left: 10%; top: 10%;">🎈</div>
+    <div class="balloon" style="left: 80%; top: 20%;">🎈</div>
+    <div class="balloon" style="left: 30%; top: 70%;">🎈</div>
+    <div class="balloon" style="left: 70%; top: 80%;">🎈</div>
+
+    <!-- Birthday Page -->
+    <div class="container" id="birthdayPage">
+        <h1>🎉 Happy Birthday! 🎉</h1>
+        <div class="cake">🎂</div>
+        <p class="message">
+            Today is a special day!<br>
+            <span class="name">AHMODY</span> 🎂
+        </p>
+        <button onclick="showLove()">💜 Click to Celebrate!</button>
+    </div>
+
+    <!-- Love Message Page -->
+    <div class="container love-page" id="lovePage">
+        <div class="heart">💕</div>
+        <h1 style="color: #e91e63;">My Love 💜</h1>
+        
+        <div class="love-text">
+            <p>Felis cumples to the most Amazing Man in my life! 🎂</p>
+            <br>
+            <p><strong>My Dear AHMODY,</strong></p>
+            <br>
+            <p>Happy Birthday to the guy who makes my heart beat faster! 💓</p>
+            <p>You are not just my friend, you are my best friend, my soulmate,</p>
+            <p>and the love of my life. 💘</p>
+            <br>
+            <p>I hope this year brings you all the happiness you deserve.</p>
+            <p>May all your dreams come true! ✨</p>
+            <br>
+            <p>I love you more than words can say! 💗</p>
+            <p>You are my everything! 💖</p>
+            <br>
+            <p><strong>Happy Birthday, My Love! 🎉</strong></p>
+            <p>Forever yours, 💋</p>
+            <p><strong>Mannosh 💜</strong></p>
+        </div>
+
+        <button class="back-btn" onclick="goBack()">⬅️ Back</button>
+    </div>
+
+    <script>
+        function showLove() {
+            document.getElementById('birthdayPage').style.display = 'none';
+            document.getElementById('lovePage').classList.add('active');
+            createConfetti();
+        }
+
+        function goBack() {
+            document.getElementById('lovePage').classList.remove('active');
+            document.getElementById('birthdayPage').style.display = 'block';
+        }
+
+        function createConfetti() {
+            const colors = ['#ff6b6b', '#4ecdc4', '#ffe66d', '#e91e63', '#9c27b0'];
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.style.cssText = `
+                        position: fixed;
+                        width: 10px;
+                        height: 10px;
+                        background: ${colors[Math.floor(Math.random() * colors.length)]};
+                        left: ${Math.random() * 100}vw;
+                        top: -10px;
+                        animation: fall ${Math.random() * 2 + 2}s linear forwards;
+                        border-radius: ${Math.random() > 0.5 ? '50%' : '0'};
+                        z-index: 1000;
+                    `;
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 4000);
+                }, i * 50);
+            }
+        }
+
+        // Add fall animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fall {
+                to {
+                    transform: translateY(100vh) rotate(720deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
